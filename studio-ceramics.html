@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Ceramics — Create • Sip • Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #E8291C;
+    --teal-dark: #c72015;
+    --teal-deeper: #a41810;
+    --teal-pale: #fdeeed;
+    --teal-mid: #f9ccc9;
+    --bg: #fdf6f5;
+    --bg2: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-mid: #444444;
+    --text-light: #999999;
+    --border: #f0d5d3;
+    --shadow: 0 4px 24px rgba(232,41,28,0.10);
+    --shadow-lg: 0 12px 48px rgba(232,41,28,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text-dark);
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+  .logo-name .de { color: var(--teal); font-style: italic; }
+  .logo-name .arte { color: var(--text-dark); }
+  .logo-name .cafe { color: var(--teal); }
+  .logo-tagline {
+    font-size: 8.5px;
+    letter-spacing: 2.5px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+  .nav-links a.active { border-bottom: 2px solid var(--teal); padding-bottom: 2px; }
+  .nav-account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    position: relative;
+    transition: border-color .2s;
+  }
+  .nav-account:hover { border-color: var(--teal); color: var(--teal); }
+  .nav-account .badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    width: 18px; height: 18px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  #home {
+    background: linear-gradient(135deg, #edf6f2 0%, #f5f9f7 45%, #eaf3ef 100%);
+    min-height: calc(100vh - 68px);
+    display: flex;
+    align-items: center;
+    padding: 80px 80px 80px 120px;
+    gap: 60px;
+  }
+  .hero-left { flex: 1; max-width: 560px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .hero-title-teal {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero-italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--teal);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 16px; margin-bottom: 52px; }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: #fff;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color .2s, color .2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-stats { display: flex; gap: 40px; }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .stat-label { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  /* Hero right */
+  .hero-right {
+    flex: 1;
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-card {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-c1 { width: 220px; height: 260px; top: 0; left: 20px; transform: rotate(-6deg); z-index: 1; }
+  .card-c2 { width: 260px; height: 310px; top: 40px; left: 160px; transform: rotate(2deg); z-index: 2; }
+  .card-c3 { width: 210px; height: 250px; top: 120px; left: 380px; transform: rotate(-3deg); z-index: 3; }
+  .card-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 30px 14px 14px;
+  }
+  .no-booking-badge {
+    position: absolute;
+    bottom: -20px; right: -10px;
+    background: #fff;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  .no-booking-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::before { content: '✦'; font-size: 10px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+  section { padding: 90px 80px; }
+  section.center { text-align: center; }
+
+  /* ── EVENTS ── */
+  #workshops { background: #fff; }
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .filter-label { font-size: 12px; color: var(--text-light); display: flex; align-items: center; gap: 4px; margin-right: 4px; }
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .filter-btn:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+  .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .event-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .event-img { position: relative; height: 180px; overflow: hidden; }
+  .event-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .event-card:hover .event-img img { transform: scale(1.05); }
+  .event-category {
+    position: absolute; top: 12px; left: 12px;
+    background: #fff;
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 11px; font-weight: 700;
+    color: var(--teal);
+  }
+  .event-level {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 11px; font-weight: 600;
+    color: var(--text-dark);
+  }
+  .event-price-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px; font-weight: 700;
+    text-align: center;
+  }
+  .event-price-badge .was { font-size: 9px; text-decoration: line-through; opacity: .75; display: block; }
+  .event-body { padding: 18px; }
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .event-desc { font-size: 12px; color: var(--text-light); line-height: 1.5; margin-bottom: 14px; }
+  .event-meta { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+  .event-meta-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-mid); }
+  .event-footer { display: flex; align-items: center; justify-content: space-between; }
+  .event-seats { font-size: 12px; color: var(--text-light); }
+  .btn-book {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .btn-book:hover { background: var(--teal-dark); }
+
+  /* ── CLASSES ── */
+  #classes { background: var(--bg); }
+  .classes-list { display: flex; flex-direction: column; gap: 20px; max-width: 860px; margin: 0 auto; }
+  .class-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex; gap: 20px; padding: 20px;
+    align-items: center;
+    transition: box-shadow .2s;
+    cursor: pointer;
+  }
+  .class-card:hover { box-shadow: var(--shadow); }
+  .class-card img { width: 100px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+  .class-info { flex: 1; }
+  .class-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tag { padding: 3px 10px; border-radius: 50px; font-size: 10px; font-weight: 700; letter-spacing: .5px; }
+  .tag-level { background: var(--teal-pale); color: var(--teal); }
+  .tag-type { background: #e8f4fd; color: #1a6fa8; }
+  .tag-weeks { background: #f5f5f5; color: #555; }
+  .class-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .class-instructor { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+  .class-instructor span { color: var(--teal); font-weight: 600; }
+  .class-footer { display: flex; align-items: center; justify-content: space-between; }
+  .class-seats { font-size: 12px; color: var(--text-light); }
+
+  /* ── MENU ── */
+  #cafe-menu { background: #fff; }
+  .menu-tabs { display: flex; gap: 8px; margin-bottom: 36px; justify-content: center; }
+  .menu-tab {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .menu-tab.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .menu-tab:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 900px; margin: 0 auto; }
+  .menu-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .menu-img { position: relative; height: 160px; overflow: hidden; }
+  .menu-img img { width: 100%; height: 100%; object-fit: cover; }
+  .menu-img-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--teal); color: #fff;
+    border-radius: 50px; padding: 3px 10px;
+    font-size: 11px; font-weight: 700;
+  }
+  .menu-body { padding: 16px; }
+  .menu-name { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .menu-desc { font-size: 12px; color: var(--text-light); line-height: 1.5; margin-bottom: 12px; }
+  .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-ingredients { font-size: 11px; color: var(--teal); font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .menu-price { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+  .cafe-notice {
+    background: var(--teal-pale);
+    border: 1px solid var(--teal-mid);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 900px; margin: 36px auto 0; gap: 16px;
+  }
+  .cafe-notice-left { display: flex; gap: 14px; align-items: flex-start; }
+  .cafe-notice-icon { font-size: 24px; }
+  .cafe-notice-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .cafe-notice-desc { font-size: 12px; color: var(--text-mid); }
+  .cafe-hours-btn {
+    background: var(--teal); color: #fff; border: none;
+    border-radius: 50px; padding: 10px 20px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--bg); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 150px;
+    gap: 12px;
+    max-width: 900px; margin: 0 auto 80px;
+  }
+  .gallery-item { border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+
+  .spotlight-reviews {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; max-width: 900px; margin: 0 auto; align-items: start;
+  }
+  .artist-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; font-weight: 700; }
+  .artist-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+  .artist-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--teal); margin-bottom: 16px; line-height: 1.5; }
+  .artist-bio { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 24px; }
+  .artist-card { background: var(--teal-pale); border-radius: var(--radius-sm); padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+  .artist-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; flex-shrink: 0; }
+  .artist-card-name { font-size: 14px; font-weight: 700; }
+  .artist-card-role { font-size: 11px; color: var(--text-light); }
+  .artist-card-tag { font-size: 11px; color: var(--teal); font-weight: 600; }
+
+  .reviews-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; font-weight: 700; }
+  .review-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 14px; }
+  .review-stars { color: #f5a623; font-size: 14px; margin-bottom: 8px; }
+  .review-text { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 10px; font-style: italic; }
+  .review-author { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+  .review-date { font-size: 11px; color: var(--text-light); }
+
+  /* Newsletter */
+  .newsletter-section {
+    background: var(--teal);
+    border-radius: 24px;
+    padding: 48px 60px;
+    text-align: center;
+    max-width: 620px; margin: 0 auto;
+  }
+  .newsletter-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 12px; font-weight: 700; }
+  .newsletter-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .newsletter-desc { font-size: 14px; color: rgba(255,255,255,.85); margin-bottom: 28px; }
+  .newsletter-form { display: flex; gap: 8px; max-width: 420px; margin: 0 auto 12px; }
+  .newsletter-input { flex: 1; padding: 12px 18px; border-radius: 50px; border: none; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; }
+  .newsletter-btn { background: var(--teal-deeper); color: #fff; border: none; border-radius: 50px; padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+  .newsletter-btn:hover { background: #2d5a4e; }
+  .newsletter-note { font-size: 11px; color: rgba(255,255,255,.6); }
+
+  /* ── FOOTER ── */
+  footer { background: #111; color: #ccc; padding: 48px 80px 28px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 36px; }
+  .footer-logo-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: #fff; }
+  .footer-logo-name .de { color: var(--teal); font-style: italic; }
+  .footer-logo-name .cafe { color: var(--teal); }
+  .footer-tagline { font-size: 9px; letter-spacing: 2px; color: #666; text-transform: uppercase; margin-top: 2px; }
+  .footer-about { font-size: 13px; color: #888; line-height: 1.7; margin: 16px 0 20px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-social { width: 34px; height: 34px; background: #222; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 16px; cursor: pointer; transition: background .2s, color .2s; }
+  .footer-social:hover { background: var(--teal); color: #fff; }
+  .footer-col-title { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+  .footer-hours { list-style: none; }
+  .footer-hours li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #888; margin-bottom: 12px; }
+  .footer-hours li::before { content: '▶'; color: var(--teal); font-size: 8px; margin-top: 3px; flex-shrink: 0; }
+  .footer-hours strong { color: #ddd; display: block; }
+  .footer-contact { list-style: none; }
+  .footer-contact li { font-size: 13px; color: #888; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .footer-contact li span { color: var(--teal); }
+  .footer-bottom { border-top: 1px solid #222; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-copyright { font-size: 12px; color: #555; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: #555; text-decoration: none; cursor: pointer; transition: color .2s; }
+  .footer-links a:hover { color: var(--teal); }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .5s ease forwards; }
+
+  /* ── MODAL ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 20px; padding: 36px; max-width: 480px; width: 90%; position: relative; animation: fadeUp .3s ease; }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-light); }
+  .modal h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; }
+  .modal-form { display: flex; flex-direction: column; gap: 12px; }
+  .modal-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s; }
+  .modal-input:focus { border-color: var(--teal); }
+  .modal-success { text-align: center; padding: 20px 0; }
+  .modal-success .success-icon { font-size: 48px; margin-bottom: 16px; }
+  .modal-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 8px; }
+  .modal-success p { font-size: 14px; color: var(--text-mid); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    #home { flex-direction: column; padding: 60px 32px; }
+    .hero-right { height: 280px; width: 100%; }
+    .events-grid { grid-template-columns: 1fr 1fr; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .spotlight-reviews { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 60px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">🎨</div>
+    <div class="logo-text">
+      <div class="logo-name"><span class="de">Studio</span> <span class="cafe">Ceramics</span></div>
+      <div class="logo-tagline">Create • Sip • Connect</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a class="active" id="nav-home" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-workshops" onclick="showPage('workshops')">Workshops</a></li>
+    <li><a id="nav-cafe-menu" onclick="showPage('cafe-menu')">Café Menu</a></li>
+    <li><a id="nav-gallery" onclick="showPage('gallery')">Art Gallery</a></li>
+    <li><a id="nav-blog" onclick="showPage('blog')">Art Blog</a></li>
+  </ul>
+  <div class="nav-account">
+    👤 My Account
+    <div class="badge">1</div>
+  </div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+
+  <section id="home" style="padding-top:60px;padding-bottom:60px;">
+    <div class="hero-left fade-up">
+      <div class="hero-badge">✦ A Creative Hub in Block 338, Adliya</div>
+      <div class="hero-title">Bahrain's First</div>
+      <div class="hero-title-teal">Art Café</div>
+      <div class="hero-italic">Where Creativity Meets Coffee</div>
+      <p class="hero-desc">Unleash your inner creator in our fully equipped open studio. Sip on authentic Uji matcha or specialized rose cardamom lattes while exploring clay wheel-throwing, traditional patterns, and acrylic impasto.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" onclick="showPage('workshops')">📅 Explore Events →</a>
+        <a class="btn-outline" onclick="openModal()">🎯 Book a Workshop</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-val">100%</div><div class="stat-label">Tactile & Creative</div></div>
+        <div><div class="stat-val">Kyoto</div><div class="stat-label">Imported Matcha</div></div>
+        <div><div class="stat-val">Adliya</div><div class="stat-label">Historic Block 338</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card card-c1">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&h=500&fit=crop" alt="Pottery">
+        <div class="card-label">Tactile Pottery W…</div>
+      </div>
+      <div class="hero-card card-c2">
+        <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=500&h=600&fit=crop" alt="Acrylics">
+        <div class="card-label">…crylics</div>
+      </div>
+      <div class="hero-card card-c3" style="position:absolute;top:160px;left:350px;">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=420&h=500&fit=crop" alt="Matcha">
+        <div class="card-label">Ceremonial Uji Matcha</div>
+        <div class="no-booking-badge">No Booking Needed For Café Area</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events on Home -->
+  <section style="background:#fff;padding:80px 80px;">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Curation Calendar</div>
+      <div class="section-title">Upcoming Events & Creative Workshops</div>
+      <p class="section-subtitle">Work is guaranteed best in our premium masterclasses. All high-quality pigment formulas, tools, firing facilities, and café selections are provided for each attendee.</p>
+    </div>
+    <div class="filter-bar" style="justify-content:center;">
+      <span class="filter-label">⚙ Filter list:</span>
+      <button class="filter-btn active" onclick="filterEvents(this,'all')">All Workshops</button>
+      <button class="filter-btn" onclick="filterEvents(this,'pottery')">Pottery & Clay</button>
+      <button class="filter-btn" onclick="filterEvents(this,'painting')">Painting & Ink</button>
+      <button class="filter-btn" onclick="filterEvents(this,'art')">Art Workshops</button>
+      <button class="filter-btn" onclick="filterEvents(this,'community')">Community Meetups</button>
+    </div>
+    <div class="events-grid" id="events-grid"></div>
+  </section>
+
+  <!-- Newsletter -->
+  <section style="background:var(--bg);padding:80px 80px;">
+    <div class="newsletter-section">
+      <div class="newsletter-label">✦ Join our Creative Community</div>
+      <div class="newsletter-title">Unlock Creative Updates & Art Tips</div>
+      <div class="newsletter-desc">Subscribe to get priority seating alerts for new pottery workshops, matching menu promotions, and master tips directly to your inbox.</div>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="Enter your email address...">
+        <button class="newsletter-btn" onclick="handleNewsletter()">Sign Up</button>
+      </div>
+      <div class="newsletter-note">We do not sell, spam, or misuse emails. Unsubscribe anytime.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ WORKSHOPS ══ -->
+<div id="page-workshops" class="page">
+  <section style="background:#fff;padding:80px;">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Creative Academy</div>
+      <div class="section-title">Interactive Art & Pottery Classes</div>
+      <p class="section-subtitle">Our certified artisans guide you step-by-step from raw materials to finished masterpiece glazes.</p>
+    </div>
+    <div class="classes-list" id="classes-list"></div>
+  </section>
+</div>
+
+<!-- ══ CAFÉ MENU ══ -->
+<div id="page-cafe-menu" class="page">
+  <section style="background:#fff;padding:80px;">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Café Connoisseur Offering</div>
+      <div class="section-title">Sip Organic Matcha & Botanical Espresso</div>
+      <p class="section-subtitle">Sourced sustainably from Kyoto heritage farms. Discover organic cardamoms, floral rosewater, and saffron infusions.</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchMenuTab(this,'coffee')">Speciality Coffee</button>
+      <button class="menu-tab" onclick="switchMenuTab(this,'matcha')">Ceremonial Matcha</button>
+      <button class="menu-tab" onclick="switchMenuTab(this,'desserts')">Artisan Desserts</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="cafe-notice">
+      <div class="cafe-notice-left">
+        <div class="cafe-notice-icon">🌿</div>
+        <div>
+          <div class="cafe-notice-title">Purely House-crafted & Wholesome</div>
+          <div class="cafe-notice-desc">All our syrups, organic shots, and signature blends use premium natural content. No walk-in minimum during opening hours.</div>
+        </div>
+      </div>
+      <button class="cafe-hours-btn">Open Daily 9:00 AM – 9:00 PM</button>
+    </div>
+  </section>
+</div>
+
+<!-- ══ GALLERY ══ -->
+<div id="page-gallery" class="page">
+  <section style="background:var(--bg);padding:80px;">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Student Showcase</div>
+      <div class="section-title">Art Gallery</div>
+      <p class="section-subtitle">A curated collection of student works, artist spotlights, and studio moments from the de arte café community.</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:28px;justify-content:center;flex-wrap:wrap;">
+      <button class="filter-btn active">All Photos</button>
+      <button class="filter-btn">Pottery & Clay</button>
+      <button class="filter-btn">Student Artworks</button>
+      <button class="filter-btn">Café Vibes</button>
+      <button class="filter-btn">Live Sessions</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&h=600&fit=crop" alt="Pottery"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?w=400&h=300&fit=crop" alt="Art"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&h=300&fit=crop" alt="Matcha"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1442975631115-c4f7b05b8a2c?w=400&h=300&fit=crop" alt="Cafe"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=400&h=300&fit=crop" alt="Clay"></div>
+      <div class="gallery-item tall wide"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&h=600&fit=crop" alt="Painting"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop" alt="Coffee"></div>
+    </div>
+    <div class="spotlight-reviews">
+      <div>
+        <div class="artist-label">✦ Artist Spotlight</div>
+        <div class="artist-name">Amina Al-Haddad</div>
+        <div class="artist-quote">"My mission is taking Bahrain's ancient Dilmun pottery forms and giving them a contemporary breath."</div>
+        <p class="artist-bio">As our lead pottery artisan, Amina brings over 12 years of fine arts experience from regional design festivals. Her masterclasses explore the meditative nature of centering wet red clay, preparing first-time students with beautiful techniques that can last a lifetime.</p>
+        <div class="artist-card">
+          <div class="artist-avatar">👩‍🎨</div>
+          <div>
+            <div class="artist-card-name">Amina Al-Haddad</div>
+            <div class="artist-card-role">Lead Pottery Artisan</div>
+            <div class="artist-card-tag">POTTERY · STUDIO · LEAD</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="reviews-label">✦ Student Experiences</div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"An absolute gem in Bahrain! I tried the Hand-Building Clay Workshop. Under Amina's expert guidance, I made three beautiful bowls. The Cardamom Rose coffee is to die for."</div>
+          <div class="review-author">Mariam Al-Khalifa</div>
+          <div class="review-date">Workshop attendee · 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"A sanctuary for creatives. Coming here for a Matcha Rose Cloud and painting in the sun-drenched terrace while my creative cup overflows. Elegant vibes!"</div>
+          <div class="review-author">Ali Ansari</div>
+          <div class="review-date">Regular guest · 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Incredible vibes, professional instructors, and the best Saffron Cheesecake in Bahrain. We booked a private corporate painting session and had the most memorable team-building afternoon."</div>
+          <div class="review-author">Sarah Roberts</div>
+          <div class="review-date">Corporate booking · 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ BLOG ══ -->
+<div id="page-blog" class="page">
+  <section style="background:#fff;padding:80px;">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Art Blog</div>
+      <div class="section-title">Stories, Tips & Creative Inspiration</div>
+      <p class="section-subtitle">From clay techniques to matcha rituals — insights from the de arte café studio floor.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;margin:0 auto;">
+      <div class="event-card">
+        <div class="event-img"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&h=250&fit=crop" alt="Blog"></div>
+        <div class="event-body">
+          <div style="display:inline-block;background:var(--teal-pale);color:var(--teal);border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;margin-bottom:8px;">Pottery</div>
+          <div class="event-title">The Ancient Art of Dilmun Pottery: A Modern Revival</div>
+          <div class="event-desc">How Bahrain's 4,000-year-old ceramic tradition is finding new life in contemporary studios.</div>
+          <div style="font-size:12px;color:var(--text-light);">May 28, 2026 · 5 min read</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&h=250&fit=crop" alt="Matcha"></div>
+        <div class="event-body">
+          <div style="display:inline-block;background:#e8f5e9;color:#2e7d32;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;margin-bottom:8px;">Matcha</div>
+          <div class="event-title">From Kyoto Fields to Your Cup: Our Matcha Journey</div>
+          <div class="event-desc">Tracing the path of our ceremonial-grade Uji matcha from hillside harvest to your morning bowl.</div>
+          <div style="font-size:12px;color:var(--text-light);">May 15, 2026 · 4 min read</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=400&h=250&fit=crop" alt="Painting"></div>
+        <div class="event-body">
+          <div style="display:inline-block;background:#fce4ec;color:#c62828;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;margin-bottom:8px;">Painting</div>
+          <div class="event-title">Islamic Geometric Patterns: The Mathematics of Beauty</div>
+          <div class="event-desc">Exploring the sacred geometry behind traditional Islamic art and how to incorporate it into modern practice.</div>
+          <div style="font-size:12px;color:var(--text-light);">May 3, 2026 · 6 min read</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:18px;">🎨</div>
+        <div>
+          <div class="footer-logo-name"><span class="de">Studio</span> <span class="cafe">Ceramics</span></div>
+          <div class="footer-tagline">Create • Sip • Connect</div>
+        </div>
+      </div>
+      <p class="footer-about">Bahrain's premiere design-artisan hub. Seamlessly blending specialised clay modelling and masterclasses with premium-imported matcha and baked cheesecakes in the historic art quarter.</p>
+      <div class="footer-socials">
+        <div class="footer-social">📸</div>
+        <div class="footer-social">f</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Creative Space Hours</div>
+      <ul class="footer-hours">
+        <li><div><strong>Saturday – Wednesday</strong>Open 9:00 AM — 9:30 PM (last booking 8:00 PM)</div></li>
+        <li><div><strong>Thursday – Friday</strong>Open 9:00 AM — Midnight</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact & Location</div>
+      <ul class="footer-contact">
+        <li><span>📍</span> Villa 31, Road 3901, Block 338, Adliya, Manama, Kingdom of Bahrain</li>
+        <li><span>📞</span> +973 1723 8282</li>
+        <li><span>✉️</span> creative@deartecafe.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2026 Studio Ceramics. All creative rights reserved.</div>
+    <div class="footer-links">
+      <a>Art Journal</a>
+      <a>Blog</a>
+      <a>Workshops Calendar</a>
+      <a>Specialties Menu</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content">
+      <h2>Book a Workshop</h2>
+      <p>Reserve your spot in one of our upcoming creative sessions.</p>
+      <div class="modal-form">
+        <input class="modal-input" type="text" placeholder="Your full name">
+        <input class="modal-input" type="email" placeholder="Email address">
+        <input class="modal-input" type="tel" placeholder="Phone number">
+        <select class="modal-input" style="color:#444;"><option value="">Select a workshop…</option></select>
+        <button class="btn-primary" style="justify-content:center;" onclick="submitBooking()">Confirm Booking →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const events = [
+  { id:1, category:'pottery', label:'Pottery', level:'Beginner Friendly', title:'Beginner Pottery: Wheel Throwing Masterclass', desc:'Learn the fundamental steps of centering clay and shaping cylinders on the potter\'s wheel. Free materials.', date:'June 15, 2026', time:'3:00 PM – 5:30 PM', location:'Studio A, Block 338, Adliya', seats:'6 of 8 seats left', price:'BHD 18', was:'BHD 24', img:'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=500&h=300&fit=crop' },
+  { id:2, category:'painting', label:'Workshop', level:'All Levels', title:'Traditional Islamic Geometric Pattern Workshop', desc:'Explore the mathematical beauty of Islamic geometry. Measure, draw, and colour traditional patterns.', date:'June 19, 2026', time:'5:30 PM – 9:00 PM', location:'West Atelier, Block 338, Adliya', seats:'16 of 16 seats left', price:'BHD 22', was:'BHD 30', img:'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500&h=300&fit=crop' },
+  { id:3, category:'art', label:'Painting', level:'All Levels', title:'Canvas & Ceremonial Matcha Candlelight Session', desc:'An enchanting candlelight painting experience accompanied by our signature ceremonial matcha service.', date:'June 29, 2026', time:'7:00 PM – 9:30 PM', location:'Rooftop Terrace, Adliya', seats:'3 of 12 seats left', price:'BHD 15', was:'BHD 20', img:'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=500&h=300&fit=crop' },
+  { id:4, category:'pottery', label:'Pottery', level:'Beginner Friendly', title:'Clay Hand-Building: Creative Abstract Vases', desc:'Create hand-formed vases without a wheel using slab construction, coil building, and smooth finishing.', date:'July 10, 2026', time:'10:00 AM – 1:00 PM', location:'Studio A, Block 338, Adliya', seats:'4 of 10 seats left', price:'BHD 20', was:'BHD 28', img:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=500&h=300&fit=crop' },
+  { id:5, category:'community', label:'Community', level:'All Levels', title:'Art Salon & Social: Local Creative Meet', desc:'Bring your current sketchbook, drawing, or painting project to share in a warm community gathering.', date:'July 12, 2026', time:'6:00 PM – 9:00 PM', location:'West Atelier + Terrace, Adliya', seats:'19 of 25 seats left', price:'BHD 5', was:'', img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&h=300&fit=crop' },
+  { id:6, category:'painting', label:'Painting', level:'Intermediate', title:'Impressionist Oil Textures on Wooden Palette', desc:'Work with rich impasto oil paints to explore textural marks on pre-primed wooden panels.', date:'July 15, 2026', time:'3:00 PM – 6:00 PM', location:'Studio A, Block 338, Adliya', seats:'6 of 8 seats left', price:'BHD 25', was:'BHD 35', img:'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&h=300&fit=crop' }
+];
+
+const menuItems = {
+  coffee: [
+    { name:'Cardamom Rose Latte', desc:'Double-shot espresso infused with fresh premium organic rosewater, natural organic cardamom syrup, and smooth oat milk.', price:'BHD 2.300', badge:'Bestseller', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=250&fit=crop' },
+    { name:'Dilmun Cold Brew', desc:'24-hour slow drip single-origin heirloom Ethiopian beans lightly sweetened with Dilmun date pulp and orange zest.', price:'BHD 2.800', badge:'New', img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=250&fit=crop' },
+    { name:'Spanish Sea Salt Latte', desc:'Double ristretto condensed milk, high-grade sea salt flakes over textured velvet steamed milk, caramel rim.', price:'BHD 2.300', badge:'', img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=250&fit=crop' },
+  ],
+  matcha: [
+    { name:'Ceremonial Uji Matcha', desc:'Traditionally whisked ceremonial-grade Uji matcha with warm filtered water, served hot or iced with oat milk.', price:'BHD 3.200', badge:'Kyoto Import', img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&h=250&fit=crop' },
+    { name:'Matcha Rose Cloud', desc:'Ceremonial matcha layered with organic rosewater foam, a sprinkle of freeze-dried raspberries and edible petals.', price:'BHD 3.500', badge:'Bestseller', img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=250&fit=crop' },
+    { name:'Saffron Matcha Latte', desc:'Bahraini saffron threads steeped in warm matcha, sweetened with local raw honey and finished with gold dust.', price:'BHD 3.800', badge:'Signature', img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=250&fit=crop' },
+  ],
+  desserts: [
+    { name:'Saffron Basque Cheesecake', desc:'Burnt Spanish cheesecake infused with Bahraini saffron and rosewater, served at room temperature with berry coulis.', price:'BHD 2.500', badge:'Famous', img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=250&fit=crop' },
+    { name:'Cardamom Date Brownie', desc:'Rich dark chocolate brownie studded with Medjool dates and crushed green cardamom, dusted with gold cocoa.', price:'BHD 1.800', badge:'', img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=250&fit=crop' },
+    { name:'Pistachio Knafeh Bar', desc:'Deconstructed knafeh in a portable bar: shredded fillo, fresh akkawi cheese, pistachio cream, and orange blossom syrup.', price:'BHD 2.200', badge:'New', img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=250&fit=crop' },
+  ]
+};
+
+function renderEvents(filter='all') {
+  const grid = document.getElementById('events-grid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? events : events.filter(e => e.category === filter);
+  grid.innerHTML = filtered.map(e => `
+    <div class="event-card fade-up">
+      <div class="event-img">
+        <img src="${e.img}" alt="${e.title}" loading="lazy">
+        <div class="event-category">${e.label}</div>
+        <div class="event-level">${e.level}</div>
+        ${e.was ? `<div class="event-price-badge"><span class="was">${e.was}</span>${e.price}</div>` : `<div class="event-price-badge">${e.price}</div>`}
+      </div>
+      <div class="event-body">
+        <div class="event-title">${e.title}</div>
+        <div class="event-desc">${e.desc}</div>
+        <div class="event-meta">
+          <div class="event-meta-row">📅 ${e.date}</div>
+          <div class="event-meta-row">🕐 ${e.time}</div>
+          <div class="event-meta-row">📍 ${e.location}</div>
+        </div>
+        <div class="event-footer">
+          <div class="event-seats">${e.seats}</div>
+          <button class="btn-book" onclick="openModal()">Book Seats →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterEvents(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEvents(filter);
+}
+
+function renderClasses() {
+  const list = document.getElementById('classes-list');
+  if (!list) return;
+  list.innerHTML = events.map(e => `
+    <div class="class-card fade-up">
+      <img src="${e.img}" alt="${e.title}" loading="lazy">
+      <div class="class-info">
+        <div class="class-tags">
+          <span class="tag tag-level">${e.level}</span>
+          <span class="tag tag-type">${e.label}</span>
+          <span class="tag tag-weeks">⏱ 2.5 hours</span>
+        </div>
+        <div class="class-name">${e.title}</div>
+        <div class="class-instructor">With artist: <span>Amina Al-Haddad</span></div>
+        <div class="class-footer">
+          <div class="class-seats">🪑 ${e.seats}</div>
+          <button class="btn-book" onclick="openModal()">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMenu(tab='coffee') {
+  const grid = document.getElementById('menu-grid');
+  if (!grid) return;
+  const items = menuItems[tab] || [];
+  grid.innerHTML = items.map(m => `
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="${m.img}" alt="${m.name}" loading="lazy">
+        ${m.badge ? `<div class="menu-img-badge">${m.badge}</div>` : ''}
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">${m.name}</div>
+        <div class="menu-desc">${m.desc}</div>
+        <div class="menu-footer">
+          <div class="menu-ingredients">Authentic Ingredients</div>
+          <div class="menu-price">${m.price}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchMenuTab(btn, tab) {
+  document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(tab);
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.id === 'nav-' + page) a.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'workshops') renderClasses();
+  if (page === 'cafe-menu') renderMenu();
+}
+
+function openModal() {
+  const sel = document.querySelector('#modal select');
+  if (sel && sel.options.length < 2) {
+    events.forEach(e => { const o = document.createElement('option'); o.text = e.title; sel.add(o); });
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function submitBooking() {
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-success">
+      <div class="success-icon">🎨</div>
+      <h3>You're all booked!</h3>
+      <p>We've sent a confirmation to your email. We can't wait to create with you at de arte café.</p>
+      <br>
+      <button class="btn-primary" style="margin:0 auto;" onclick="closeModal()">Back to Exploring</button>
+    </div>
+  `;
+}
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+function handleNewsletter() {
+  const input = document.querySelector('.newsletter-input');
+  if (!input.value) { input.style.borderColor='red'; return; }
+  input.value = '';
+  input.placeholder = '✓ Thank you! You\'re subscribed.';
+  input.style.background = '#f0fff4';
+}
+
+renderEvents();
+renderClasses();
+renderMenu();
+</script>
+</body>
+</html>
